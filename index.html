@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shelly 🎂</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="background-hearts" id="hearts"></div>
+    <div class="confetti-container" id="confetti"></div>
+
+    <!-- Birthday Music -->
+    <audio id="birthdaySong" loop preload="auto">
+        <source src="music/happy-birthday.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Start Screen -->
+    <section class="screen active" id="startScreen">
+        <div class="start-card">
+            <div class="gift">🎁</div>
+            <h1>A Special Surprise!</h1>
+            <p>Someone has a little surprise waiting for you...</p>
+            <button id="startBtn">Open Your Surprise 💗</button>
+        </div>
+    </section>
+
+    <!-- Countdown -->
+    <section class="screen" id="countdownScreen">
+        <p class="small-text">Something special is coming for you...</p>
+        <div id="timer">10</div>
+        <h2>Get Ready, Shelly! ✨</h2>
+    </section>
+
+    <!-- Birthday Wish -->
+    <section class="screen" id="wishScreen">
+        <div class="wish-card">
+            <div class="stars">✨ 🎀 ✨</div>
+            <h1>Happy Birthday</h1>
+            <h2>Shelly! 💗</h2>
+            <p>
+                Today is all about celebrating you.
+                May your day be filled with happiness,
+                beautiful memories and endless smiles.
+            </p>
+            <div class="wish-decoration">🌸 💖 🌸</div>
+        </div>
+    </section>
+
+    <!-- Cake Screen -->
+    <section class="screen" id="cakeScreen">
+        <h1 class="cake-heading">A Cake Just For You! 🎂</h1>
+        <p class="cake-subtitle">Make a wish, Shelly!</p>
+
+        <div class="cake-area">
+            <div class="cake" id="cake">
+
+                <div class="candle candle1">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle candle2">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="candle candle3">
+                    <div class="flame"></div>
+                </div>
+
+                <div class="icing"></div>
+                <div class="cake-top"></div>
+                <div class="cake-middle"></div>
+                <div class="cake-bottom"></div>
+                <div class="cake-plate"></div>
+
+            </div>
+        </div>
+
+        <p id="cakeText">Your special cake is ready! 💕</p>
+        <button id="cutBtn">🎂 Cut the Cake</button>
+    </section>
+
+    <!-- Final Message -->
+    <section class="screen" id="finalScreen">
+        <div class="final-card">
+            <div class="final-emoji">💝</div>
+
+            <h1>Happy Birthday Shelly!</h1>
+
+            <p>
+                May every new day bring you reasons to smile.
+                May your dreams find their way to reality
+                and may life always surprise you with beautiful moments.
+            </p>
+
+            <p>
+                Keep shining, keep smiling and never stop
+                being the wonderful person you are.
+            </p>
+
+            <h2>Wishing you a beautiful year ahead! 🌷</h2>
+
+            <div class="final-flowers">🌸 🌹 🌸</div>
+
+            <button onclick="location.reload()">
+                Replay Surprise ↻
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

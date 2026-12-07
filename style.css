@@ -1,0 +1,401 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffb6d5, #ffe0ec, #ffd6a5);
+    color: #9d315e;
+}
+
+.screen {
+    min-height: 100vh;
+    width: 100%;
+    padding: 20px;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.screen.active {
+    display: flex;
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: scale(0.92);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 10vw, 85px);
+    color: #d63384;
+    text-shadow: 2px 3px 8px #ffffff;
+}
+
+h2 {
+    color: #a83268;
+    margin: 12px 0;
+}
+
+p {
+    line-height: 1.8;
+}
+
+/* Background hearts */
+
+.background-hearts {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -50px;
+    font-size: 25px;
+    opacity: 0.65;
+    animation: floatUp 9s linear infinite;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+    20% {
+        opacity: 0.7;
+    }
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Buttons */
+
+button {
+    border: none;
+    padding: 14px 28px;
+    margin-top: 25px;
+    border-radius: 35px;
+    background: linear-gradient(45deg, #d63384, #ff8fab, #e8b44a);
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 5px 20px #c94c7c55;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 8px 25px #b13a7255;
+}
+
+/* Start card */
+
+.start-card, .wish-card, .final-card {
+    width: min(100%, 520px);
+    padding: 35px 25px;
+    border: 2px solid #e8b44a;
+    border-radius: 28px;
+    background: #ffffffb8;
+    box-shadow: 0 10px 40px #a83d6b33;
+    backdrop-filter: blur(10px);
+}
+
+.gift {
+    font-size: 90px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.start-card p {
+    margin-top: 15px;
+}
+
+/* Countdown */
+
+#timer {
+    font-size: clamp(100px, 25vw, 180px);
+    font-weight: 700;
+    color: #d63384;
+    text-shadow: 0 0 25px white;
+    animation: pulse 1s infinite;
+}
+
+.small-text {
+    font-size: 18px;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+/* Birthday wish */
+
+.wish-card {
+    animation: glow 2s infinite alternate;
+}
+
+.wish-card p {
+    margin-top: 20px;
+    font-size: 16px;
+}
+
+.stars {
+    font-size: 35px;
+}
+
+.wish-decoration {
+    font-size: 40px;
+    margin-top: 20px;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 15px #ffffff;
+    }
+    to {
+        box-shadow: 0 0 40px #e8b44a;
+    }
+}
+
+/* Cake */
+
+.cake-heading {
+    font-size: clamp(42px, 8vw, 65px);
+}
+
+.cake-subtitle {
+    font-size: 19px;
+}
+
+.cake-area {
+    width: 300px;
+    height: 280px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 15px;
+}
+
+.cake {
+    width: 230px;
+    height: 200px;
+    position: relative;
+    transition: 1s;
+}
+
+.cake-plate {
+    position: absolute;
+    width: 270px;
+    height: 18px;
+    bottom: 0;
+    left: -20px;
+    border-radius: 50%;
+    background: linear-gradient(#fff, #d7a3b7);
+    border: 2px solid #e8b44a;
+}
+
+.cake-bottom {
+    position: absolute;
+    bottom: 15px;
+    width: 230px;
+    height: 70px;
+    background: linear-gradient(#ff8fab, #e85d91);
+    border-radius: 12px 12px 18px 18px;
+}
+
+.cake-middle {
+    position: absolute;
+    bottom: 75px;
+    left: 15px;
+    width: 200px;
+    height: 55px;
+    background: #f5b3cb;
+    border-radius: 12px 12px 5px 5px;
+}
+
+.cake-top {
+    position: absolute;
+    bottom: 125px;
+    left: 25px;
+    width: 180px;
+    height: 25px;
+    background: #fff0f5;
+    border-radius: 50%;
+    z-index: 2;
+}
+
+.icing {
+    position: absolute;
+    bottom: 110px;
+    left: 25px;
+    width: 180px;
+    height: 25px;
+    background: #fff0f5;
+    border-radius: 0 0 50% 50%;
+    z-index: 2;
+}
+
+.candle {
+    position: absolute;
+    bottom: 145px;
+    width: 9px;
+    height: 42px;
+    background: repeating-linear-gradient(
+        45deg,
+        #fff 0 5px,
+        #e8b44a 5px 10px
+    );
+    border-radius: 4px;
+    z-index: 4;
+}
+
+.candle1 {
+    left: 70px;
+}
+
+.candle2 {
+    left: 110px;
+}
+
+.candle3 {
+    left: 150px;
+}
+
+.flame {
+    position: absolute;
+    top: -17px;
+    left: 0;
+    width: 10px;
+    height: 16px;
+    border-radius: 50%;
+    background: #ff9d00;
+    box-shadow: 0 0 15px #ffae00;
+    animation: flicker 0.5s infinite alternate;
+}
+
+@keyframes flicker {
+    to {
+        transform: scale(0.8);
+        opacity: 0.7;
+    }
+}
+
+/* Cake cutting */
+
+.cake.cut {
+    transform: rotate(-8deg) scale(0.85);
+    opacity: 0.7;
+}
+
+.cake.cut .flame {
+    display: none;
+}
+
+.cake.cut .cake-top {
+    transform: translateY(20px);
+}
+
+/* Confetti */
+
+.confetti-container {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* Final message */
+
+.final-card {
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.final-card p {
+    margin: 18px 0;
+    font-size: 15px;
+}
+
+.final-emoji {
+    font-size: 65px;
+}
+
+.final-card h2 {
+    color: #d63384;
+    font-size: 19px;
+}
+
+.final-flowers {
+    font-size: 40px;
+    margin-top: 15px;
+}
+
+@media (max-width: 480px) {
+    .start-card, .wish-card, .final-card {
+        padding: 25px 18px;
+    }
+
+    .cake-area {
+        transform: scale(0.85);
+        margin: 0;
+    }
+
+    button {
+        font-size: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
